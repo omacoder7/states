@@ -1,0 +1,36 @@
+services:
+  web:
+    build: .
+    container_name: blog_web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./templates_c:/var/www/html/templates_c
+      - ./cache:/var/www/html/cache
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_NAME=blog_db
+      - DB_USER=blog_user
+      - DB_PASS=blog_password
+
+  db:
+    image: mysql:8.0
+    container_name: blog_db
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=blog_db
+      - MYSQL_USER=blog_user
+      - MYSQL_PASSWORD=blog_password
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    command: --default-authentication-plugin=mysql_native_password
+
+volumes:
+  db_data:
+

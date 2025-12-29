@@ -1,0 +1,12 @@
+vendor/
+templates_c/
+cache/
+*.log
+.env
+.DS_Store
+Thumbs.db
+images/*.jpg
+images/*.png
+images/*.jpeg
+images/*.gif
+
